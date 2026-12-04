@@ -1,0 +1,108 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: logouttest.spec.js >> logout the application
+- Location: tests\logouttest.spec.js:6:1
+
+# Error details
+
+```
+ReferenceError: expect is not defined
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f2e1]:
+  - text:             
+  - navigation [ref=f2e2]:
+    - link "PRODUCT STORE" [ref=f2e3] [cursor=pointer]:
+      - /url: index.html
+    - list [ref=f2e6]:
+      - listitem [ref=f2e7]:
+        - link "Home (current)" [ref=f2e8] [cursor=pointer]:
+          - /url: index.html
+          - text: Home
+          - generic [ref=f2e9]: (current)
+      - listitem [ref=f2e10]:
+        - link "Contact" [ref=f2e11] [cursor=pointer]:
+          - /url: "#"
+      - listitem [ref=f2e12]:
+        - link "About us" [ref=f2e13] [cursor=pointer]:
+          - /url: "#"
+      - listitem [ref=f2e14]:
+        - link "Cart" [ref=f2e15] [cursor=pointer]:
+          - /url: cart.html
+      - listitem [ref=f2e16]:
+        - link "Log in" [ref=f2e17] [cursor=pointer]:
+          - /url: "#"
+      - listitem
+      - listitem
+      - listitem [ref=f2e18]:
+        - link "Sign up" [ref=f2e19] [cursor=pointer]:
+          - /url: "#"
+    - generic [ref=f2e21]:
+      - list [ref=f2e22]:
+        - listitem [ref=f2e23] [cursor=pointer]
+        - listitem [ref=f2e24] [cursor=pointer]
+        - listitem [ref=f2e25] [cursor=pointer]
+      - img "First slide" [ref=f2e28]
+      - button "Previous" [ref=f2e29] [cursor=pointer]
+      - button "Next" [ref=f2e32] [cursor=pointer]
+  - generic [ref=f2e36]:
+    - generic [ref=f2e38]:
+      - link "CATEGORIES" [ref=f2e39] [cursor=pointer]:
+        - /url: ""
+      - link "Phones" [ref=f2e40] [cursor=pointer]:
+        - /url: "#"
+      - link "Laptops" [ref=f2e41] [cursor=pointer]:
+        - /url: "#"
+      - link "Monitors" [ref=f2e42] [cursor=pointer]:
+        - /url: "#"
+    - list [ref=f2e45]:
+      - listitem [ref=f2e46]:
+        - button "Previous" [ref=f2e47]
+      - listitem [ref=f2e48]:
+        - button "Next" [ref=f2e49] [cursor=pointer]
+  - generic [ref=f2e51]:
+    - generic [ref=f2e54]:
+      - heading "About Us" [level=4] [ref=f2e55]
+      - paragraph [ref=f2e56]: We believe performance needs to be validated at every stage of the software development cycle and our open source compatible, massively scalable platform makes that a reality.
+    - generic [ref=f2e59]:
+      - heading "Get in Touch" [level=4] [ref=f2e60]
+      - paragraph [ref=f2e61]: "Address: 2390 El Camino Real"
+      - paragraph [ref=f2e62]: "Phone: +440 123456"
+      - paragraph [ref=f2e63]: "Email: demo@blazemeter.com"
+    - heading "PRODUCT STORE" [level=4] [ref=f2e67]
+  - contentinfo [ref=f2e69]:
+    - paragraph [ref=f2e70]: Copyright © Product Store
+```
+
+# Test source
+
+```ts
+  1  | import {test} from '@playwright/test'
+  2  | export class Logout{
+  3  |     constructor (page){
+  4  |         this.page=page
+  5  |         this.out=page.locator('//a[@id="logout2"]')
+  6  |     }
+  7  |     async navigatetoapp(){
+  8  |         await this.page.goto('https://www.demoblaze.com/')
+  9  |     }
+  10 | 
+  11 |     async loout(){
+  12 |         await this.out.click()
+  13 |     }
+  14 | 
+  15 |     async assertionlogout(){
+> 16 |         await expect(this.page).toHaveUrl('https://www.demoblaze.com/index.html')
+     |         ^ ReferenceError: expect is not defined
+  17 |     }
+  18 | }
+```
